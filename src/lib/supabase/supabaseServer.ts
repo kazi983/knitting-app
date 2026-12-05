@@ -7,7 +7,7 @@ import { cookies } from "next/headers";
  * variable, or one user's session could leak to another.
  * @returns A Supabase client that reads and writes the request's cookies.
  */
-export async function createClient() {
+export async function createSupabaseServerClient() {
   const cookieStore = await cookies();
 
   return createServerClient(

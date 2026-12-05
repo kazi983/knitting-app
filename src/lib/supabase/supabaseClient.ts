@@ -5,7 +5,7 @@ import { createBrowserClient } from "@supabase/ssr";
  * publishable key, so Row Level Security must protect every table it reads.
  * @returns A Supabase client for the browser.
  */
-export function createClient() {
+export function createSupabaseBrowserClient() {
   return createBrowserClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
