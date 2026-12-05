@@ -32,6 +32,25 @@ export default defineConfig([
     files: ["**/*.tsx"],
     rules: { "jsdoc/require-returns": "off" },
   },
+  {
+    // Type-aware rules: they ask TypeScript what each expression's type is, so
+    // they see that a function in another file returns a Promise (or not).
+    files: ["**/*.{ts,tsx}"],
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    rules: {
+      // `await` on a value that is not a Promise does nothing.
+      "@typescript-eslint/await-thenable": "error",
+      // An async function with no `await` makes every caller wait for nothing.
+      "@typescript-eslint/require-await": "error",
+      // A Promise that is neither awaited nor handled loses its error.
+      "@typescript-eslint/no-floating-promises": "error",
+    },
+  },
   // Turns off rules that conflict with Prettier; keep it last.
   prettier,
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
