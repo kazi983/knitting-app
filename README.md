@@ -34,3 +34,20 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Database
+
+```sql
+create table public.favorites (
+  id bigint generated always as identity primary key,
+  title text not null check (char_length(title) between 1 and 200),
+  url text not null check (url ~* '^https?://'),
+  type text not null check (type in ('video', 'pattern')),
+  notes text check (char_length(notes) <= 2000),
+  created_at timestamptz not null default now()
+);
+
+alter table public.favorites enable row level security;
+
+grant select, insert, delete on public.favorites to service_role;
+```
