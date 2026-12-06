@@ -69,3 +69,33 @@ create index favorites_user_id_created_at_idx
 
 grant select, insert, delete on public.favorites to service_role;
 ```
+
+## Authentication
+
+Sign-in uses a 6-digit email code (Supabase Auth email OTP). These settings live in the Supabase Dashboard, not in this repository, so set them by hand in each project.
+
+- **Email OTP Length** (Authentication → Sign In / Providers → Email): `6`. The login form accepts exactly 6 digits, and a longer code pasted into it is cut off without warning.
+- **Email OTP Expiration**: 1 hour (`3600` seconds), as the email and the login page say.
+- **SMTP** (Authentication → Emails → SMTP Settings): Gmail (`smtp.gmail.com`, an App Password) until Phase 1 moves to Resend. Supabase's built-in sender only sends to members of the Supabase team.
+- **Email templates** (Authentication → Emails → Templates): set both **Magic Link** (existing users) and **Confirm signup** (first sign-in) to the template below. Do not include `{{ .ConfirmationURL }}`: opening the link, or a mail scanner opening it, uses up the code.
+
+Subject:
+
+```text
+{{ .Token }} is your verification code
+```
+
+Body:
+
+```html
+<h2>Verification code</h2>
+
+<p>Enter the following verification code when prompted:</p>
+<p style="font-size:24px;font-weight:bold;letter-spacing:4px">{{ .Token }}</p>
+
+<p>To protect your account, do not share this code.</p>
+<p>
+  The code expires in 1 hour. If you didn't request it, you can ignore this
+  email.
+</p>
+```

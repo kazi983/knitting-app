@@ -31,7 +31,7 @@ A mobile-first web app for knitters who work from both English and Japanese patt
 ## Release phases
 
 - **Phase 0 (school assignment)**: a React front end and a backend, deployed to Vercel.
-  - Login: passwordless sign-in with a 6-digit email code (Supabase Auth email OTP).
+  - Login: passwordless sign-in with a 6-digit email code (Supabase Auth email OTP). Codes are sent through Gmail SMTP for now, because Supabase's built-in email service only sends to members of the Supabase team (the instructor must be able to sign in).
   - F5: create, edit, delete, card list, keyword search and filters, and a detail page (F5-1 to F5-4).
   - F1: chart, highlight on selection, data sources (F1-1, F1-2, F1-6).
   - F2: chart with guideline values and data sources (F2-1, F2-2, F2-5).
@@ -40,7 +40,7 @@ A mobile-first web app for knitters who work from both English and Japanese patt
   - API: Next.js Route Handlers `GET`/`POST /api/favorites` and `GET`/`PATCH`/`DELETE /api/favorites/[id]`, with Zod validation and an auth check.
   - Not included: fuzzy search, offline support, file uploads, term requests, and the Chrome extension.
   - The `favorites` table and RLS policies are not designed yet; that is the next step.
-- **Phase 1 (public MVP)**: remaining Must items of F1–F5, fuzzy search, PWA offline, pattern uploads, term requests with Discord notifications, a Supabase plan review, and a custom SMTP provider for sign-in emails.
+- **Phase 1 (public MVP)**: remaining Must items of F1–F5, fuzzy search, PWA offline, pattern uploads, term requests with Discord notifications, a Supabase plan review, and a switch of sign-in emails from the interim Gmail SMTP to Resend with the app's own domain.
 - **Phase 2**: F6 Chrome extension and F5-5 URL auto-fill.
 - **Phase 3**: remaining Should/Could items and future improvements.
 
