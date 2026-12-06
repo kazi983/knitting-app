@@ -40,14 +40,32 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ```sql
 create table public.favorites (
   id bigint generated always as identity primary key,
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
   title text not null check (char_length(title) between 1 and 200),
   url text not null check (url ~* '^https?://'),
-  type text not null check (type in ('video', 'pattern')),
+  type text not null check (type in ('video', 'pattern', 'article', 'other')),
+  thumbnail_url text null,
+  tags text[] not null default '{}',
+  status text check (status in ('trying', 'done')),
   notes text check (char_length(notes) <= 2000),
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
 );
 
 alter table public.favorites enable row level security;
+
+create policy "favorites_select_own" on public.favorites
+  for select to authenticated using ((select auth.uid()) = user_id);
+create policy "favorites_insert_own" on public.favorites
+  for insert to authenticated with check ((select auth.uid()) = user_id);
+create policy "favorites_update_own" on public.favorites
+  for update to authenticated
+  using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+create policy "favorites_delete_own" on public.favorites
+  for delete to authenticated using ((select auth.uid()) = user_id);
+
+create index favorites_user_id_created_at_idx
+  on public.favorites (user_id, created_at desc);
 
 grant select, insert, delete on public.favorites to service_role;
 ```
