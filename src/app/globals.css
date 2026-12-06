@@ -24,6 +24,23 @@
   background-size: 13px 13px;
 }
 
+/*
+ * A popover under its trigger (popovertarget), right edges aligned.
+ * Anchor positioning is not in Firefox yet: there the panel is fixed near the
+ * top right instead of the browser's default (centered in the viewport).
+ */
+@utility popover-below-end {
+  @supports (position-area: block-end) {
+    inset: auto;
+    margin: 0.625rem 0 0;
+    position-area: block-end span-inline-start;
+  }
+  @supports not (position-area: block-end) {
+    inset: 4.25rem 1rem auto auto;
+    margin: 0;
+  }
+}
+
 /* The same grid in white on navy, for header panels. */
 @utility bg-ink-grid {
   background-color: var(--color-ink);
