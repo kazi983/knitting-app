@@ -77,6 +77,6 @@ function redirectWithCookies(
 export const config = {
   matcher: [
     // Skip API routes (they return 401 themselves), Next.js assets and images.
-    "/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|manifest.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };
