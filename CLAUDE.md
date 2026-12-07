@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-The app is a single Next.js app at the repository root (the monorepo below is still planned). The source of truth for scope and decisions is the Claude Doc **"Knitting App — Functional Requirements"** (draft v0.1): https://claude.ai/artifact/XjkwgCHYBYhie6mL4Wk8qL. Read it with the Claude Docs connector before planning features; feature IDs below (F1–F6, F1-2, etc.) refer to it. The next planned step is database design (Supabase tables and Row Level Security policies).
+The app is a single Next.js app at the repository root (the monorepo below is still planned). The source of truth for scope and decisions is the Claude Doc **"Knitting App — Functional Requirements"** (draft v0.1): https://claude.ai/artifact/XjkwgCHYBYhie6mL4Wk8qL. Read it with the Claude Docs connector before planning features; feature IDs below (F1–F6, F1-2, etc.) refer to it. A repository copy lives at `docs/requirements/functional-requirements.md`.
 
 ## Commands
 
@@ -38,9 +38,10 @@ A mobile-first web app for knitters who work from both English and Japanese patt
   - F3: English/Japanese and abbreviation search, partial match only (F3-1, F3-2).
   - F4: one counter with +1 / −1 stitch, Next row, and reset, saved in IndexedDB (F4-1 to F4-4).
   - API: Next.js Route Handlers `GET`/`POST /api/favorites` and `GET`/`PATCH`/`DELETE /api/favorites/[id]`, with Zod validation and an auth check.
-  - Not included: fuzzy search, offline support, file uploads, term requests, and the Chrome extension.
-  - The `favorites` table and RLS policies are not designed yet; that is the next step.
-- **Phase 1 (public MVP)**: remaining Must items of F1–F5, fuzzy search, PWA offline, pattern uploads, term requests with Discord notifications, a Supabase plan review, and a switch of sign-in emails from the interim Gmail SMTP to Resend with the app's own domain.
+  - PWA: installable (web app manifest and icons); F1–F4 work offline through a Serwist service worker; favorites show an offline message.
+  - Not included: fuzzy search, file uploads, term requests, and the Chrome extension.
+  - The `favorites` table and RLS policies are in place; the schema is in `README.md`.
+- **Phase 1 (public MVP)**: remaining Must items of F1–F5, fuzzy search, pattern uploads, term requests with Discord notifications, a Supabase plan review, and a switch of sign-in emails from the interim Gmail SMTP to Resend with the app's own domain.
 - **Phase 2**: F6 Chrome extension and F5-5 URL auto-fill.
 - **Phase 3**: remaining Should/Could items and future improvements.
 
