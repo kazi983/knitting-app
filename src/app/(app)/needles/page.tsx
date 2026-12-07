@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageTitle } from "@/components/PageTitle";
 import { type DataSource, DataSources } from "@/components/charts/DataSources";
 import { NeedleTable } from "@/components/needles/NeedleTable";
 import needles from "@/data/needles.json";
@@ -19,10 +20,9 @@ export default function NeedlesPage() {
     <main className="mx-auto w-full max-w-xl pb-5">
       <NeedleTable
         heading={
+          // NeedleTable's block already sticks, so the title does not.
           <div className="px-5 pb-3">
-            <h1 className="border-b-2 border-ink pb-3 text-[2.125rem] leading-none font-bold tracking-tight">
-              Needle sizes
-            </h1>
+            <PageTitle sticky={false}>Needle sizes</PageTitle>
           </div>
         }
         rows={chart.rows}

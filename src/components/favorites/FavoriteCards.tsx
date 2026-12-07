@@ -120,7 +120,9 @@ export default function FavoriteCards() {
 
   return (
     <>
-      <div className="flex flex-col gap-3.5 px-5 pb-3.5">
+      {/* No px-5 here or below: the page's <main> pads the list, and the
+          chip rows' -mx-5 px-5 widens them over that padding. */}
+      <div className="flex flex-col gap-3.5 pt-1 pb-3.5">
         <form
           role="search"
           onSubmit={(event) => {
@@ -193,7 +195,7 @@ export default function FavoriteCards() {
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col gap-3.5 px-5 pt-1.5 pb-6">
+      <div className="flex flex-1 flex-col gap-3.5 pt-1.5 pb-6">
         {/* Always in the DOM, so screen readers hear the new count after a
             search: a live region inserted with its text is not announced. */}
         <p role="status" className="font-mono text-xs text-ink-muted">

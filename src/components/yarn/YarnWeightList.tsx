@@ -52,7 +52,7 @@ const tileValue = "font-mono text-sm font-semibold";
  */
 export function YarnWeightList({ rows }: Props) {
   return (
-    <div className="flex flex-col gap-2.5">
+    <div className="flex flex-col gap-2.5 pt-1">
       {rows.map((row) => (
         <details
           key={row.category}

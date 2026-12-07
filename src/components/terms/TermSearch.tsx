@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
 import type { SubmitEvent } from "react";
 import { searchTerms, type Term } from "@/lib/terms/search";
 
@@ -36,11 +36,20 @@ function formatResults(count: number, query: string) {
   return `${count} ${count === 1 ? "result" : "results"} for “${query}”`;
 }
 
+type Props = {
+  /** The page title, kept in view with the search box. */
+  heading: ReactNode;
+};
+
 /**
  * Search box and result list for the Japanese–English dictionary (F3-1,
  * F3-2). Filtering runs in the browser on every keystroke.
+ *
+ * The title, the search box and the result line stick below the site header
+ * as one block, so only the entries scroll. One block needs no height
+ * measuring, unlike separate sticky layers.
  */
-export function TermSearch() {
+export function TermSearch({ heading }: Props) {
   const [query, setQuery] = useState("");
   const [announcement, setAnnouncement] = useState("");
 
@@ -68,53 +77,58 @@ export function TermSearch() {
   }
 
   return (
-    <div className="flex flex-col gap-3">
-      <search>
-        <form onSubmit={handleSubmit}>
-          {/* The whole box is the label, so a tap anywhere focuses the
+    <>
+      {/* -mx-5 px-5 widens the background over the page's padding, so the
+          entries' borders and shadows do not show at the sides. */}
+      <div className="sticky top-app-header z-10 -mx-5 flex flex-col bg-paper-grid px-5 pb-1.5">
+        {heading}
+        <search>
+          <form onSubmit={handleSubmit}>
+            {/* The whole box is the label, so a tap anywhere focuses the
               input. The input has no outline of its own; the box shows the
               focus ring instead. */}
-          <label
-            htmlFor="term-query"
-            className="flex h-12 items-center gap-2 rounded-[2px] border-2 border-ink bg-field px-3 shadow-[3px_3px_0_rgb(31_42_68/0.18)] focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-ink"
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              aria-hidden="true"
-              className="shrink-0"
+            <label
+              htmlFor="term-query"
+              className="flex h-12 items-center gap-2 rounded-[2px] border-2 border-ink bg-field px-3 shadow-[3px_3px_0_rgb(31_42_68/0.18)] focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-ink"
             >
-              <circle cx="11" cy="11" r="7" />
-              <path d="M20 20l-3.5-3.5" />
-            </svg>
-            <span className="sr-only">Search terms</span>
-            <input
-              id="term-query"
-              name="q"
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="k2tog, 表目, meriyasu…"
-              autoComplete="off"
-              autoCorrect="off"
-              autoCapitalize="none"
-              spellCheck={false}
-              enterKeyHint="search"
-              className="min-w-0 flex-1 bg-transparent font-mono text-base text-ink outline-none placeholder:text-[#6b7285]"
-            />
-          </label>
-        </form>
-      </search>
-
-      <div className="flex flex-col gap-2.5 pt-0.5">
-        <p className="font-mono text-[0.6875rem] tracking-[0.1em] text-ink-muted uppercase">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                aria-hidden="true"
+                className="shrink-0"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" />
+              </svg>
+              <span className="sr-only">Search terms</span>
+              <input
+                id="term-query"
+                name="q"
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="k2tog, 表目, meriyasu…"
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="none"
+                spellCheck={false}
+                enterKeyHint="search"
+                className="min-w-0 flex-1 bg-transparent font-mono text-base text-ink outline-none placeholder:text-[#6b7285]"
+              />
+            </label>
+          </form>
+        </search>
+        <p className="mt-3.5 font-mono text-[0.6875rem] tracking-[0.1em] text-ink-muted uppercase">
           {countText}
         </p>
+      </div>
+
+      <div className="flex flex-col gap-2.5 pt-1">
         <p role="status" className="sr-only">
           {announcement}
         </p>
@@ -133,7 +147,7 @@ export function TermSearch() {
           </ul>
         )}
       </div>
-    </div>
+    </>
   );
 }
 
@@ -150,8 +164,10 @@ function TermCard({ term }: { term: Term }) {
   return (
     <li>
       <details className="group rounded-[2px] border border-ink bg-field shadow-[3px_3px_0_rgb(31_42_68/0.18)]">
-        {/* list-none and the webkit marker rule hide the default triangle. */}
-        <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-3 py-2.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-details-marker]:hidden">
+        {/* list-none and the webkit marker rule hide the default triangle.
+            scroll-mt-60: focus moved by Tab is scrolled clear of the sticky
+            header and search block (about 224 px together). */}
+        <summary className="flex min-h-14 cursor-pointer scroll-mt-60 list-none items-center gap-3 px-3 py-2.5 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink [&::-webkit-details-marker]:hidden">
           <span className="min-w-16 font-mono text-[1.0625rem] font-semibold text-accent">
             {term.abbr}
           </span>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { PageTitle } from "@/components/PageTitle";
 import FavoriteCards from "@/components/favorites/FavoriteCards";
 import { primaryButton } from "@/components/favorites/classNames";
 
@@ -10,13 +11,12 @@ import { primaryButton } from "@/components/favorites/classNames";
  */
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col">
-      {/* The account row is in the (app) layout's site header. */}
-      <header className="px-5 pb-3.5">
-        <div className="flex items-end justify-between gap-3 border-b-2 border-ink pb-3">
-          <h1 className="text-[2.125rem] leading-none font-bold tracking-tight">
-            Favorites
-          </h1>
+    // px-5 lives here, not in a wrapper around the title: a sticky element
+    // only sticks within its parent, so the title's parent must be as tall as
+    // the whole list. The account row is in the (app) layout's site header.
+    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-5">
+      <PageTitle
+        action={
           <Link
             href="/favorites/new"
             className={`${primaryButton} h-11 text-[0.9375rem]`}
@@ -35,14 +35,14 @@ export default function Home() {
             </svg>
             Add
           </Link>
-        </div>
-      </header>
-      {/* FavoriteCards reads the search params, which are known only at
-          request time; the header above stays in the prerendered shell. */}
-      <Suspense
-        fallback={
-          <p className="px-5 font-mono text-xs text-ink-muted">Loading…</p>
         }
+      >
+        Favorites
+      </PageTitle>
+      {/* FavoriteCards reads the search params, which are known only at
+          request time; the title above stays in the prerendered shell. */}
+      <Suspense
+        fallback={<p className="font-mono text-xs text-ink-muted">Loading…</p>}
       >
         <FavoriteCards />
       </Suspense>

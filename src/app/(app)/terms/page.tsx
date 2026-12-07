@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageTitle } from "@/components/PageTitle";
 import { TermSearch } from "@/components/terms/TermSearch";
 
 export const metadata: Metadata = {
@@ -11,11 +12,15 @@ export const metadata: Metadata = {
  */
 export default function TermsPage() {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-col gap-3 px-5 pb-5">
-      <h1 className="border-b-2 border-ink pb-3 text-[2.125rem] leading-none font-bold tracking-tight">
-        Knitting terms
-      </h1>
-      <TermSearch />
+    <main className="mx-auto flex w-full max-w-xl flex-col px-5 pb-5">
+      {/* TermSearch sticks the title with the search box as one block. */}
+      <TermSearch
+        heading={
+          <div className="pb-3">
+            <PageTitle sticky={false}>Knitting terms</PageTitle>
+          </div>
+        }
+      />
     </main>
   );
 }

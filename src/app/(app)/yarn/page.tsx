@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageTitle } from "@/components/PageTitle";
 import { type DataSource, DataSources } from "@/components/charts/DataSources";
 import {
   YarnWeightList,
@@ -18,13 +19,8 @@ export const metadata: Metadata = { title: "Yarn weights" };
 export default function YarnPage() {
   return (
     <main className="mx-auto w-full max-w-xl">
-      <header className="px-5 pb-3">
-        <h1 className="border-b-2 border-ink pb-3 text-[2.125rem] leading-none font-bold tracking-tight">
-          Yarn weights
-        </h1>
-      </header>
-
-      <div className="px-5 pt-0.5 pb-5">
+      <div className="px-5 pb-5">
+        <PageTitle>Yarn weights</PageTitle>
         <YarnWeightList rows={chart.rows} />
         <DataSources
           sources={chart.sources}
