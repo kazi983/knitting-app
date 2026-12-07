@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import {
+  IBM_Plex_Mono,
+  IBM_Plex_Sans,
+  IBM_Plex_Sans_JP,
+} from "next/font/google";
 import { Suspense } from "react";
 import { BottomNav, BottomNavBar } from "@/components/nav/BottomNav";
 import "./globals.css";
@@ -16,6 +20,15 @@ const plexMono = IBM_Plex_Mono({
   weight: ["400", "500", "600"],
 });
 
+// Japanese glyphs come in many small unicode-range files that the browser
+// fetches only for characters on the page. There is no Japanese subset to
+// preload, so preloading is off.
+const plexSansJp = IBM_Plex_Sans_JP({
+  variable: "--font-plex-sans-jp",
+  weight: ["500", "600"],
+  preload: false,
+});
+
 export const metadata: Metadata = {
   title: "knitting-app",
   description: "knitting-app",
@@ -28,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // navigation, the browser scrolls it clear of the bar.
     <html
       lang="en"
-      className={`${plexSans.variable} ${plexMono.variable} h-full scroll-pb-nav antialiased`}
+      className={`${plexSans.variable} ${plexMono.variable} ${plexSansJp.variable} h-full scroll-pb-nav antialiased`}
     >
       <body className="flex min-h-full flex-col bg-paper-grid text-ink">
         {children}

@@ -1,0 +1,58 @@
+{
+  "sources": [
+    {
+      "title": "Hooks & Needles (mm and US sizes)",
+      "publisher": "Craft Yarn Council",
+      "url": "https://www.craftyarncouncil.com/standards/hooks-and-needles"
+    },
+    {
+      "title": "Knitting needle conversion chart (old UK sizes)",
+      "publisher": "LoveCrafts",
+      "url": "https://www.lovecrafts.com/en-gb/c/article/knitting-needle-conversion-chart"
+    },
+    {
+      "title": "編み針と毛糸の関係表 (Japanese sizes), catalog p. 51",
+      "publisher": "Tulip",
+      "url": "https://www.tulip-japan.co.jp/wp/wp-content/uploads/2014/02/21-03-10.pdf"
+    }
+  ],
+  "rows": [
+    { "mm": 1.5, "us": "000", "uk": null, "jp": null },
+    { "mm": 1.75, "us": "00", "uk": null, "jp": null },
+    { "mm": 2, "us": "0", "uk": "14", "jp": null },
+    { "mm": 2.1, "us": null, "uk": null, "jp": "0" },
+    { "mm": 2.25, "us": "1", "uk": "13", "jp": null },
+    { "mm": 2.4, "us": null, "uk": null, "jp": "1" },
+    { "mm": 2.7, "us": null, "uk": null, "jp": "2" },
+    { "mm": 2.75, "us": "2", "uk": "12", "jp": null },
+    { "mm": 3, "us": null, "uk": "11", "jp": "3" },
+    { "mm": 3.25, "us": "3", "uk": "10", "jp": null },
+    { "mm": 3.3, "us": null, "uk": null, "jp": "4" },
+    { "mm": 3.5, "us": "4", "uk": null, "jp": null },
+    { "mm": 3.6, "us": null, "uk": null, "jp": "5" },
+    { "mm": 3.75, "us": "5", "uk": "9", "jp": null },
+    { "mm": 3.9, "us": null, "uk": null, "jp": "6" },
+    { "mm": 4, "us": "6", "uk": "8", "jp": null },
+    { "mm": 4.2, "us": null, "uk": null, "jp": "7" },
+    { "mm": 4.5, "us": "7", "uk": "7", "jp": "8" },
+    { "mm": 4.8, "us": null, "uk": null, "jp": "9" },
+    { "mm": 5, "us": "8", "uk": "6", "jp": null },
+    { "mm": 5.1, "us": null, "uk": null, "jp": "10" },
+    { "mm": 5.4, "us": null, "uk": null, "jp": "11" },
+    { "mm": 5.5, "us": "9", "uk": "5", "jp": null },
+    { "mm": 5.7, "us": null, "uk": null, "jp": "12" },
+    { "mm": 6, "us": "10", "uk": "4", "jp": "13" },
+    { "mm": 6.5, "us": "10½", "uk": "3", "jp": null },
+    { "mm": 6.6, "us": null, "uk": null, "jp": "15" },
+    { "mm": 7, "us": null, "uk": "2", "jp": null },
+    { "mm": 7.5, "us": null, "uk": "1", "jp": null },
+    { "mm": 8, "us": "11", "uk": "0", "jp": null },
+    { "mm": 9, "us": "13", "uk": "00", "jp": null },
+    { "mm": 10, "us": "15", "uk": "000", "jp": null },
+    { "mm": 12.75, "us": "17", "uk": null, "jp": null },
+    { "mm": 15, "us": "19", "uk": null, "jp": null },
+    { "mm": 19, "us": "35", "uk": null, "jp": null },
+    { "mm": 25, "us": "50", "uk": null, "jp": null },
+    { "mm": 35, "us": "70", "uk": null, "jp": null }
+  ]
+}

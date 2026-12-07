@@ -12,7 +12,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
     <>
       {/* Outside <main>, so this is the page's banner landmark. The fixed
           height (h-app-header) lets /needles subtract it from 100dvh. */}
-      <header className="mx-auto flex h-app-header w-full max-w-xl items-start justify-end px-5 pt-7">
+      <header className="sticky top-0 z-20 mx-auto flex h-app-header w-full max-w-xl items-start justify-end bg-paper-grid px-5 pt-7">
         {/* The fallback keeps the row's height while the button streams in. */}
         <Suspense fallback={<div className="h-6" />}>
           <AccountSlot />
