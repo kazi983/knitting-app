@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-The repository is a pnpm workspaces monorepo: the Next.js web app lives in `apps/web` and the Chrome extension (WXT) in `apps/extension`; `packages/shared` arrives later in Phase 1 (see `docs/roadmap/implementation-guide.md`). The source of truth for scope and decisions is the Claude Doc **"Knitting App — Functional Requirements"** (draft v0.1): https://claude.ai/artifact/XjkwgCHYBYhie6mL4Wk8qL. Read it with the Claude Docs connector before planning features; feature IDs below (F1–F6, F1-2, etc.) refer to it. A repository copy lives at `docs/requirements/functional-requirements.md`.
+The repository is a pnpm workspaces monorepo: the Next.js web app lives in `apps/web`, the Chrome extension (WXT) in `apps/extension`, and code both use in `packages/shared` (see `docs/roadmap/implementation-guide.md`). The source of truth for scope and decisions is the Claude Doc **"Knitting App — Functional Requirements"** (draft v0.1): https://claude.ai/artifact/XjkwgCHYBYhie6mL4Wk8qL. Read it with the Claude Docs connector before planning features; feature IDs below (F1–F6, F1-2, etc.) refer to it. A repository copy lives at `docs/requirements/functional-requirements.md`.
 
 ## Commands
 
@@ -54,7 +54,7 @@ Build only what the current phase needs.
 ## Architecture decisions
 
 - **Stack**: Next.js 16 App Router (16.4.1 or later, for the October 2026 security fixes) + TypeScript, Tailwind CSS (shadcn/ui if needed), Supabase via `@supabase/ssr`, hosted on Vercel.
-- **Repository layout**: pnpm workspaces monorepo with `apps/web` (Next.js), `apps/extension` (WXT, Phase 1), and `packages/shared` (types, Supabase client, dictionary JSON).
+- **Repository layout**: pnpm workspaces monorepo with `apps/web` (Next.js), `apps/extension` (WXT, Phase 1), and `packages/shared` (`@knitting/shared`: the favorites Zod schemas and labels; more shared code such as the metadata parser goes here). Shared code ships as TypeScript source, compiled by Next.js (`transpilePackages`) and by WXT.
 - **Data split**: reference data (needle chart, yarn chart, dictionary) is static JSON bundled with the app, so F1–F4 work offline. User data (favorites, term requests) lives in Supabase Postgres. Counters are the exception: device-only in IndexedDB (`idb` or Dexie), never synced.
 - **Database access**: only the server (Route Handlers) talks to Supabase for favorites; the browser never holds a database key. Supabase Auth plus Row Level Security limit each user to their own rows, so user data goes through a client that carries the user's session, not the admin client that bypasses RLS.
 - **Server-side work**: OGP fetching for URL auto-fill must run on the server (for example a Supabase Edge Function), because browser requests to other sites fail on CORS.
