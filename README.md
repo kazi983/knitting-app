@@ -32,6 +32,20 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Chrome extension
+
+```bash
+cp apps/extension/.env.example apps/extension/.env.production
+```
+
+Set `WXT_API_ORIGIN` to the web app's URL, then build:
+
+```bash
+pnpm build:extension
+```
+
+In Chrome, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and choose `apps/extension/.output/chrome-mv3`. `pnpm dev:extension` instead opens a browser with a development build that may also call `http://localhost:3000`.
+
 ## Deploying to Vercel
 
 In the Vercel project settings, set **Root Directory** to `apps/web`. Vercel detects pnpm from `pnpm-lock.yaml` and installs the whole workspace.
