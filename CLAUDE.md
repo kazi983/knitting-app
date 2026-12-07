@@ -34,7 +34,7 @@ A mobile-first web app for knitters who work from both English and Japanese patt
 
 ## Release phases
 
-- **Phase 0 (school assignment)**: a React front end and a backend, deployed to Vercel.
+- **Phase 0 (school assignment)**: a React front end and a backend, deployed to Vercel (hosting moved to an OVH VPS in Phase 1).
   - Login: passwordless sign-in with a 6-digit email code (Supabase Auth email OTP). Codes are sent through Gmail SMTP for now, because Supabase's built-in email service only sends to members of the Supabase team (the instructor must be able to sign in).
   - F5: create, edit, delete, card list, keyword search and filters, and a detail page (F5-1 to F5-4).
   - F1: chart, highlight on selection, data sources (F1-1, F1-2, F1-6).
@@ -53,7 +53,7 @@ Build only what the current phase needs.
 
 ## Architecture decisions
 
-- **Stack**: Next.js 16 App Router (16.4.1 or later, for the October 2026 security fixes) + TypeScript, Tailwind CSS (shadcn/ui if needed), Supabase via `@supabase/ssr`, hosted on Vercel.
+- **Stack**: Next.js 16 App Router (16.4.1 or later, for the October 2026 security fixes) + TypeScript, Tailwind CSS (shadcn/ui if needed), Supabase via `@supabase/ssr`, self-hosted on an OVH VPS: `apps/web` runs as a Docker container (Next.js `output: "standalone"`) behind Caddy for HTTPS, started with Docker Compose. Deployment steps are in `docs/deploy/ovh.md`; `NEXT_PUBLIC_*` values are build args because Next.js inlines them at build time.
 - **Repository layout**: pnpm workspaces monorepo with `apps/web` (Next.js), `apps/extension` (WXT, Phase 1), and `packages/shared` (`@knitting/shared`: the favorites Zod schemas and labels; more shared code such as the metadata parser goes here). Shared code ships as TypeScript source, compiled by Next.js (`transpilePackages`) and by WXT.
 - **Data split**: reference data (needle chart, yarn chart, dictionary) is static JSON bundled with the app, so F1–F4 work offline. User data (favorites, term requests) lives in Supabase Postgres. Counters are the exception: device-only in IndexedDB (`idb` or Dexie), never synced.
 - **Database access**: only the server (Route Handlers) talks to Supabase for favorites; the browser never holds a database key. Supabase Auth plus Row Level Security limit each user to their own rows, so user data goes through a client that carries the user's session, not the admin client that bypasses RLS.

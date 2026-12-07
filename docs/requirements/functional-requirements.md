@@ -185,7 +185,7 @@ The app is built with Next.js and Supabase, with one library chosen for each req
 | Forms and validation                 | React Hook Form + Zod                                                  | Typed validation for favorites and term requests                                                 |
 | Image compression                    | browser-image-compression                                              | Resize and convert to WebP before upload                                                         |
 | Chrome extension                     | WXT                                                                    | Actively maintained, Vite-based (Plasmo has had no release since 2025)                           |
-| Hosting                              | Vercel                                                                 | Native Next.js deployment                                                                        |
+| Hosting                              | OVH VPS (Docker Compose + Caddy)                                       | Self-hosted; Next.js standalone server in Docker, Caddy for automatic HTTPS                      |
 
 Repository: today a single Next.js app at the repository root (npm). A pnpm workspaces monorepo is planned for Phase 1, with `apps/web` (Next.js), `apps/extension` (WXT, Phase 1), and `packages/shared` (types, Supabase client, dictionary JSON).
 
