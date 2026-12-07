@@ -20,11 +20,17 @@ export default defineConfig({
   modules: ["@wxt-dev/module-react"],
   vite: () => ({ plugins: [tailwindcss()] }),
   hooks: {
-    // A production build must not silently point at localhost.
+    // The Supabase values are needed in every build; a production build must
+    // also name the API origin, so it cannot silently point at localhost.
     "build:before": (wxt) => {
-      if (wxt.config.mode !== "development" && !process.env.WXT_API_ORIGIN) {
+      const required = ["WXT_SUPABASE_URL", "WXT_SUPABASE_PUBLISHABLE_KEY"];
+      if (wxt.config.mode !== "development") {
+        required.push("WXT_API_ORIGIN");
+      }
+      const missing = required.filter((name) => !process.env[name]);
+      if (missing.length > 0) {
         throw new Error(
-          "WXT_API_ORIGIN is not set. Copy apps/extension/.env.example to .env.production.",
+          `${missing.join(", ")} not set. Copy apps/extension/.env.example to .env.${wxt.config.mode}.`,
         );
       }
     },
