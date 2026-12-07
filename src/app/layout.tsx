@@ -7,6 +7,7 @@ import {
 import { Suspense } from "react";
 import { BottomNav, BottomNavBar } from "@/components/nav/BottomNav";
 import "./globals.css";
+import { APP_DESCRIPTION, APP_NAME } from "@/lib/site";
 
 const plexSans = IBM_Plex_Sans({
   variable: "--font-plex-sans",
@@ -30,8 +31,8 @@ const plexSansJp = IBM_Plex_Sans_JP({
 });
 
 export const metadata: Metadata = {
-  title: "knitting-app",
-  description: "knitting-app",
+  title: APP_NAME,
+  description: APP_DESCRIPTION,
 };
 
 /** Root layout shared by every page: the page, then the bottom navigation. */
