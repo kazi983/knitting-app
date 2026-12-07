@@ -1,0 +1,93 @@
+{
+  "sources": [
+    {
+      "title": "Standard Yarn Weight System (categories, US names, needle sizes, gauge)",
+      "publisher": "Craft Yarn Council",
+      "url": "https://www.craftyarncouncil.com/standards/yarn-weight-system"
+    },
+    {
+      "title": "Your guide to yarn weight (UK names)",
+      "publisher": "LoveCrafts",
+      "url": "https://www.lovecrafts.com/en-gb/c/article/yarn-weights-translated"
+    },
+    {
+      "title": "編み針と毛糸の関係表 (Japanese names, matched by needle size), catalog p. 51",
+      "publisher": "Tulip",
+      "url": "https://www.tulip-japan.co.jp/wp/wp-content/uploads/2014/02/21-03-10.pdf"
+    }
+  ],
+  "rows": [
+    {
+      "category": 0,
+      "name": "Lace",
+      "us": ["Fingering", "10-count crochet thread"],
+      "uk": ["1 ply", "2 ply"],
+      "jp": ["極細"],
+      "needleMm": { "min": 1.5, "max": 2.25 },
+      "stitchesPer10cm": { "min": 33, "max": 40 }
+    },
+    {
+      "category": 1,
+      "name": "Super Fine",
+      "us": ["Sock", "Fingering", "Baby"],
+      "uk": ["3 ply", "4 ply"],
+      "jp": ["極細", "合細", "中細"],
+      "needleMm": { "min": 2.25, "max": 3.25 },
+      "stitchesPer10cm": { "min": 27, "max": 32 }
+    },
+    {
+      "category": 2,
+      "name": "Fine",
+      "us": ["Sport", "Baby"],
+      "uk": [],
+      "jp": ["中細", "合太"],
+      "needleMm": { "min": 3.25, "max": 3.75 },
+      "stitchesPer10cm": { "min": 23, "max": 26 }
+    },
+    {
+      "category": 3,
+      "name": "Light",
+      "us": ["DK", "Light Worsted"],
+      "uk": ["DK"],
+      "jp": ["合太", "並太"],
+      "needleMm": { "min": 3.75, "max": 4.5 },
+      "stitchesPer10cm": { "min": 21, "max": 24 }
+    },
+    {
+      "category": 4,
+      "name": "Medium",
+      "us": ["Worsted", "Afghan", "Aran"],
+      "uk": ["Aran"],
+      "jp": ["並太", "極太"],
+      "needleMm": { "min": 4.5, "max": 5.5 },
+      "stitchesPer10cm": { "min": 16, "max": 20 }
+    },
+    {
+      "category": 5,
+      "name": "Bulky",
+      "us": ["Chunky", "Craft", "Rug"],
+      "uk": ["Chunky"],
+      "jp": ["極太", "超極太"],
+      "needleMm": { "min": 5.5, "max": 8 },
+      "stitchesPer10cm": { "min": 12, "max": 15 }
+    },
+    {
+      "category": 6,
+      "name": "Super Bulky",
+      "us": ["Super Bulky", "Roving"],
+      "uk": ["Super chunky"],
+      "jp": ["超極太"],
+      "needleMm": { "min": 8, "max": 12.75 },
+      "stitchesPer10cm": { "min": 7, "max": 11 }
+    },
+    {
+      "category": 7,
+      "name": "Jumbo",
+      "us": ["Jumbo", "Roving"],
+      "uk": ["Super chunky"],
+      "jp": [],
+      "needleMm": { "min": 12.75, "max": null },
+      "stitchesPer10cm": { "min": null, "max": 6 }
+    }
+  ]
+}
