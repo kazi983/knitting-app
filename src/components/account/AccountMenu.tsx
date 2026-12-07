@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useId, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/supabaseClient";
 
 const focusRing =
@@ -26,6 +26,20 @@ export function AccountMenu({ email }: Props) {
   const panelId = useId();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  // The (app) layout that renders this stays mounted between its screens.
+  // Leaving the group (e.g. to /login after sign-out) hides it with React
+  // <Activity>, so state survives. The cleanup runs when it is hidden: reset
+  // the transient UI so coming back shows an idle button and a closed panel
+  // (the popover's open state lives in the DOM, not in React).
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+    return () => {
+      setPending(false);
+      panel?.hidePopover();
+    };
+  }, []);
 
   async function signOut() {
     setError(null);
@@ -42,8 +56,8 @@ export function AccountMenu({ email }: Props) {
     // replace: the back button should not return to a signed-in page.
     // refresh: Server Components re-render without the session cookies.
     router.replace("/login");
+    // pending stays true until the page is hidden; the cleanup above resets it.
     router.refresh();
-    setPending(false);
   }
 
   return (
@@ -76,6 +90,7 @@ export function AccountMenu({ email }: Props) {
           closed), so the flex layout lives on an inner div. */}
       <div
         id={panelId}
+        ref={panelRef}
         popover="auto"
         className="popover-below-end w-60 overflow-visible rounded-[2px] border-2 border-ink bg-field p-3.5 text-ink shadow-[4px_4px_0_var(--color-ink)]"
       >

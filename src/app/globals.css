@@ -16,6 +16,9 @@
 
   /* Height of the bottom navigation bar (h-nav, bottom-nav, scroll-pb-nav). */
   --spacing-nav: 4.75rem;
+  /* Height of the site header with the account row (h-app-header): 28 px top
+     padding, the 24 px row, and the 12 px gap above the page's h1. */
+  --spacing-app-header: 4rem;
 }
 
 /* Faint knitting-chart grid on paper. */
@@ -42,6 +45,20 @@
     inset: 4.25rem 1rem auto auto;
     margin: 0;
   }
+}
+
+/*
+ * Modal dialogs: keep scroll gestures on the dialog and its backdrop from
+ * scrolling the page behind them. ::backdrop is not a scroll container by
+ * default, so it needs overflow: hidden for overscroll-behavior to apply.
+ */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(15 22 38 / 0.5);
 }
 
 /* The same grid in white on navy, for header panels. */
