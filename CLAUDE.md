@@ -26,7 +26,7 @@ A mobile-first web app for knitters who work from both English and Japanese patt
 | F3  | Japanese–English dictionary with fuzzy search                         | Browser only, JSON shipped with the app   |
 | F4  | Row/stitch/repeat counters                                            | Browser only, IndexedDB, never synced     |
 | F5  | Favorites (videos, patterns, articles)                                | Supabase, per-user                        |
-| F6  | Chrome extension that saves the current page to F5 (Phase 2)          | WXT, same account and data as the web app |
+| F6  | Chrome extension that saves the current page to F5 (Phase 1)          | WXT, same account and data as the web app |
 
 ## Release phases
 
@@ -41,8 +41,8 @@ A mobile-first web app for knitters who work from both English and Japanese patt
   - PWA: installable (web app manifest and icons); F1–F4 work offline through a Serwist service worker; favorites show an offline message.
   - Not included: fuzzy search, file uploads, term requests, and the Chrome extension.
   - The `favorites` table and RLS policies are in place; the schema is in `README.md`.
-- **Phase 1 (public MVP)**: remaining Must items of F1–F5, fuzzy search, pattern uploads, term requests with Discord notifications, a Supabase plan review, and a switch of sign-in emails from the interim Gmail SMTP to Resend with the app's own domain.
-- **Phase 2**: F6 Chrome extension and F5-5 URL auto-fill.
+- **Phase 1**: F6 Chrome extension, then F5-5 URL auto-fill. Steps are in `docs/roadmap/implementation-guide.md`.
+- **Phase 2 (public MVP)**: remaining Must items of F1–F5, fuzzy search, pattern uploads, term requests with Discord notifications, a Supabase plan review, and a switch of sign-in emails from the interim Gmail SMTP to Resend with the app's own domain.
 - **Phase 3**: remaining Should/Could items and future improvements.
 
 Build only what the current phase needs.
@@ -50,7 +50,7 @@ Build only what the current phase needs.
 ## Architecture decisions
 
 - **Stack**: Next.js 16 App Router (16.4.1 or later, for the October 2026 security fixes) + TypeScript, Tailwind CSS (shadcn/ui if needed), Supabase via `@supabase/ssr`, hosted on Vercel.
-- **Repository layout (planned)**: pnpm workspaces monorepo with `apps/web` (Next.js), `apps/extension` (WXT, Phase 2), and `packages/shared` (types, Supabase client, dictionary JSON).
+- **Repository layout (planned)**: pnpm workspaces monorepo with `apps/web` (Next.js), `apps/extension` (WXT, Phase 1), and `packages/shared` (types, Supabase client, dictionary JSON).
 - **Data split**: reference data (needle chart, yarn chart, dictionary) is static JSON bundled with the app, so F1–F4 work offline. User data (favorites, term requests) lives in Supabase Postgres. Counters are the exception: device-only in IndexedDB (`idb` or Dexie), never synced.
 - **Database access**: only the server (Route Handlers) talks to Supabase for favorites; the browser never holds a database key. Supabase Auth plus Row Level Security limit each user to their own rows, so user data goes through a client that carries the user's session, not the admin client that bypasses RLS.
 - **Server-side work**: OGP fetching for URL auto-fill must run on the server (for example a Supabase Edge Function), because browser requests to other sites fail on CORS.

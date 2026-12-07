@@ -165,8 +165,8 @@ Phase 0 is the school assignment. It shows a React front end and a backend: logi
 
 ### Later Phases
 
-1. **Phase 1 (public MVP)**: The remaining Must items of F1–F5, fuzzy search, pattern file uploads, term requests with Discord notifications, a Supabase plan review, and a switch of sign-in emails from the interim Gmail SMTP (used in Phase 0) to Resend with the app's own domain before launch
-2. **Phase 2**: The F6 Chrome extension and F5-5 URL auto-fill
+1. **Phase 1**: The F6 Chrome extension, then F5-5 URL auto-fill
+2. **Phase 2 (public MVP)**: The remaining Must items of F1–F5, fuzzy search, pattern file uploads, term requests with Discord notifications, a Supabase plan review, and a switch of sign-in emails from the interim Gmail SMTP (used in Phase 0) to Resend with the app's own domain before launch
 3. **Phase 3**: Remaining Should and Could items, and the items under Future Improvements
 
 ## Tech Stack
@@ -187,7 +187,7 @@ The app is built with Next.js and Supabase, with one library chosen for each req
 | Chrome extension                     | WXT                                                                    | Actively maintained, Vite-based (Plasmo has had no release since 2025)                           |
 | Hosting                              | Vercel                                                                 | Native Next.js deployment                                                                        |
 
-Repository: today a single Next.js app at the repository root (npm). A pnpm workspaces monorepo is planned for Phase 2, with `apps/web` (Next.js), `apps/extension` (WXT, Phase 2), and `packages/shared` (types, Supabase client, dictionary JSON).
+Repository: today a single Next.js app at the repository root (npm). A pnpm workspaces monorepo is planned for Phase 1, with `apps/web` (Next.js), `apps/extension` (WXT, Phase 1), and `packages/shared` (types, Supabase client, dictionary JSON).
 
 ## Future Improvements
 
