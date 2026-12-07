@@ -34,3 +34,7 @@ Manual test:
 3. Add tags `Lace, socks`, save → "Saved to your favorites."; "Open in Knitting App" shows the item with tags `lace`, `socks`.
 4. On `chrome://extensions`, click the button → "This page cannot be saved…".
 5. Sign out on the web app does not affect the extension (separate sessions). To test 401, delete the user's sessions in Supabase (Authentication → Users → sign out user) and wait for the access token to expire, then save.
+
+## Fix: sign out of this browser only
+
+The popup's "Sign out" called `signOut()` with the default `global` scope, which revoked every session of the user: the web app and the extension in other browsers then got 401 ("Your session has expired"). It now uses `scope: "local"`, like the web app's account menu. Each browser keeps its own Supabase session.
