@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* The web app's palette (apps/web/src/app/globals.css). */
+@theme {
+  --color-ink: #1f2a44;
+  --color-ink-soft: #2e3850;
+  --color-ink-muted: #4a5368;
+  --color-paper: #f5f1e8;
+  --color-field: #fffdf7;
+  --color-accent: #c0392b;
+  --color-same: #1f6f5c;
+}
+
 body {
   width: 22rem;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
 }
