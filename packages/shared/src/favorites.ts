@@ -85,3 +85,7 @@ export function parseTags(text: string): string[] {
     .filter(Boolean);
   return [...new Set(tags)];
 }
+
+/** The query of `GET /api/metadata` (F5-5 URL auto-fill). */
+export const MetadataQuery = z.object({ url: HttpUrl });
+export type MetadataQuery = z.infer<typeof MetadataQuery>;

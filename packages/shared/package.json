@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./favorites": "./src/favorites.ts"
+    "./favorites": "./src/favorites.ts",
+    "./metadata": "./src/metadata.ts",
+    "./video": "./src/video.ts"
   },
   "scripts": {
     "lint": "eslint",
