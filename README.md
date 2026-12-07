@@ -67,7 +67,24 @@ create policy "favorites_delete_own" on public.favorites
 create index favorites_user_id_created_at_idx
   on public.favorites (user_id, created_at desc);
 
-grant select, insert, delete on public.favorites to service_role;
+-- Sets updated_at on every update, whichever client runs it.
+create or replace function public.set_updated_at()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  new.updated_at := now();
+  return new;
+end;
+$$;
+
+create trigger favorites_set_updated_at
+  before update on public.favorites
+  for each row
+  execute function public.set_updated_at();
+
+grant select, insert, update, delete on public.favorites to service_role;
 ```
 
 ## Authentication

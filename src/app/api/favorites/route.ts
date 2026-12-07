@@ -1,21 +1,71 @@
-import { createSupabaseAdminClient } from "@/lib/supabase/supabaseAdmin";
-import { FavoriteInput } from "@/lib/schema/favorites";
-import { TABLE_NAME_FAVORITES } from "@/lib/const/constants";
+import type { NextRequest } from "next/server";
+import { createSupabaseServerClient } from "@/lib/supabase/supabaseServer";
+import { FavoriteInput, FavoriteListQuery } from "@/lib/schema/favorites";
+import { FAVORITE_COLUMNS, TABLE_NAME_FAVORITES } from "@/lib/const/constants";
 import { z } from "zod";
 
 // https://nextjs.org/docs/app/api-reference/file-conventions/route
 
 /**
- * Lists all favorites, newest first.
- * @returns A JSON array of favorites, or a 500 error.
+ * Lists the signed-in user's favorites, newest first, filtered by the query
+ * string: `q` (part of the title), `type`, `tag` and `status`.
+ * @param request - The incoming request; only its query string is read.
+ * @returns 200 with a JSON array of favorites, 400 for an invalid query, 401
+ *   when not signed in, or a 500 error.
  */
-export async function GET() {
-  const supabase = createSupabaseAdminClient();
+export async function GET(request: NextRequest) {
+  // Treat "?type=" like a missing parameter, so a form with empty fields works.
+  const params = Object.fromEntries(
+    [...request.nextUrl.searchParams].filter(([, value]) => value !== ""),
+  );
+  const parsed = FavoriteListQuery.safeParse(params);
+  if (!parsed.success) {
+    return Response.json(
+      {
+        error: "Invalid query.",
+        details: z.flattenError(parsed.error),
+      },
+      { status: 400 },
+    );
+  }
 
-  const { data, error } = await supabase
+  // Acts as the signed-in user, so Row Level Security limits the rows.
+  const supabase = await createSupabaseServerClient();
+
+  // getUser() asks the Auth server to validate the token; getSession() would
+  // only trust the cookie.
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) {
+    return Response.json({ error: "Not signed in." }, { status: 401 });
+  }
+
+  const { q, type, tag, status } = parsed.data;
+
+  // RLS already hides other users' rows; filtering by user_id as well lets
+  // Postgres use the (user_id, created_at) index.
+  let query = supabase
     .from(TABLE_NAME_FAVORITES)
-    .select("id, title, url, type, notes, created_at")
-    .order("created_at", { ascending: false });
+    .select(FAVORITE_COLUMNS)
+    .eq("user_id", user.id);
+
+  if (q) {
+    query = query.ilike("title", `%${escapeLikePattern(q)}%`);
+  }
+  if (type) {
+    query = query.eq("type", type);
+  }
+  if (tag) {
+    query = query.contains("tags", [tag]);
+  }
+  if (status) {
+    query = query.eq("status", status);
+  }
+
+  const { data, error } = await query.order("created_at", {
+    ascending: false,
+  });
 
   if (error) {
     console.error(error);
@@ -29,11 +79,11 @@ export async function GET() {
 }
 
 /**
- * Creates a favorite from the JSON body after validating it.
+ * Creates a favorite owned by the signed-in user from the JSON body.
  * @param request - The request whose JSON body holds `title`, `url`, `type`
- *   and optional `notes`.
- * @returns 201 when the favorite is saved, 400 when the body is invalid, or a
- *   500 error.
+ *   and optional `thumbnail_url`, `tags`, `status` and `notes`.
+ * @returns 201 with the created favorite, 400 when the body is invalid, 401
+ *   when not signed in, or a 500 error.
  */
 export async function POST(request: Request) {
   let json: unknown;
@@ -48,19 +98,28 @@ export async function POST(request: Request) {
     return Response.json(
       {
         error: `Invalid input.`,
-        details: z.flattenError(parsed.error).fieldErrors,
+        details: z.flattenError(parsed.error),
       },
       { status: 400 },
     );
   }
 
-  const { title, url, type, notes } = parsed.data;
+  const supabase = await createSupabaseServerClient();
 
-  const supabase = createSupabaseAdminClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) {
+    return Response.json({ error: "Not signed in." }, { status: 401 });
+  }
 
-  const { error } = await supabase
+  // user_id is not sent: its column default, auth.uid(), takes it from the
+  // session's JWT, and the insert policy rejects any other owner.
+  const { data, error } = await supabase
     .from(TABLE_NAME_FAVORITES)
-    .insert({ title, url, type, notes });
+    .insert(parsed.data)
+    .select(FAVORITE_COLUMNS)
+    .single();
 
   if (error) {
     console.error(error);
@@ -70,5 +129,14 @@ export async function POST(request: Request) {
     );
   }
 
-  return Response.json({ success: true }, { status: 201 });
+  return Response.json(data, { status: 201 });
+}
+
+/**
+ * Escapes the LIKE wildcards in user input, so `%` and `_` match themselves.
+ * @param text - The raw search keyword.
+ * @returns The keyword with `\`, `%` and `_` escaped by a backslash.
+ */
+function escapeLikePattern(text: string) {
+  return text.replace(/[\\%_]/g, "\\$&");
 }
