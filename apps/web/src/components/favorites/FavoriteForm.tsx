@@ -15,8 +15,10 @@ import {
   FAVORITE_TYPES,
   FavoriteInput,
   FavoritePatch,
+  MetadataQuery,
   parseTags,
 } from "@knitting/shared/favorites";
+import type { PageMetadata } from "@knitting/shared/metadata";
 import {
   focusRing,
   monoLabel,
@@ -47,6 +49,13 @@ export function FavoriteForm({ favorite }: Props) {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const editing = favorite !== undefined;
   const formRef = useRef<HTMLFormElement>(null);
+  const [autofill, setAutofill] = useState<{
+    busy: boolean;
+    message: string | null;
+  }>({ busy: false, message: null });
+  // The last URL auto-fill ran for, so leaving the field twice does not
+  // fetch twice.
+  const autofilledUrl = useRef<string | null>(null);
 
   // With cacheComponents, Next.js hides a page you leave in React <Activity>
   // instead of unmounting it, so the typed values (in the DOM) and this
@@ -61,8 +70,85 @@ export function FavoriteForm({ favorite }: Props) {
       setPending(false);
       setError(null);
       setFieldErrors({});
+      setAutofill({ busy: false, message: null });
+      autofilledUrl.current = null;
     };
   }, []);
+
+  /**
+   * F5-5: asks `GET /api/metadata` about the URL and fills in the empty
+   * fields (title, thumbnail) and, for a new favorite, the suggested type.
+   * Fields the user already filled in are never overwritten.
+   * @param trigger - "blur" runs quietly and only when the title is empty;
+   *   "button" always runs and reports problems.
+   */
+  async function fillFromUrl(trigger: "blur" | "button") {
+    const form = formRef.current;
+    if (!form) return;
+    const field = (name: string) =>
+      form.elements.namedItem(name) as HTMLInputElement | null;
+    const url = field("url")?.value.trim() ?? "";
+    const title = field("title");
+    const thumbnail = field("thumbnail_url");
+
+    if (!MetadataQuery.safeParse({ url }).success) {
+      if (trigger === "button") {
+        setAutofill({ busy: false, message: "Enter an http(s) URL first." });
+      }
+      return;
+    }
+    if (
+      trigger === "blur" &&
+      (title?.value.trim() || autofilledUrl.current === url)
+    ) {
+      return;
+    }
+    autofilledUrl.current = url;
+
+    setAutofill({ busy: true, message: "Looking up the page…" });
+    try {
+      const response = await fetch(
+        `/api/metadata?url=${encodeURIComponent(url)}`,
+      );
+      if (!response.ok) {
+        setAutofill({
+          busy: false,
+          message: `Could not fill in details: ${await readApiError(response)}`,
+        });
+        return;
+      }
+      const data = (await response.json()) as PageMetadata;
+      const filled: string[] = [];
+      if (data.title && title && !title.value.trim()) {
+        title.value = data.title;
+        filled.push("title");
+      }
+      if (data.thumbnail_url && thumbnail && !thumbnail.value.trim()) {
+        thumbnail.value = data.thumbnail_url;
+        filled.push("thumbnail");
+      }
+      if (data.type && !editing) {
+        const radio = form.querySelector<HTMLInputElement>(
+          `input[name="type"][value="${data.type}"]`,
+        );
+        if (radio && !radio.checked) {
+          radio.checked = true;
+          filled.push("type");
+        }
+      }
+      setAutofill({
+        busy: false,
+        message: filled.length
+          ? `Filled in: ${filled.join(", ")}.`
+          : "No new details found for this page.",
+      });
+    } catch {
+      setAutofill({
+        busy: false,
+        message: "Network error. Could not fill in details.",
+      });
+    }
+  }
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -201,9 +287,24 @@ export function FavoriteForm({ favorite }: Props) {
           defaultValue={favorite?.url}
           placeholder="https://"
           className={`h-11 font-mono text-sm ${inputClass}`}
+          // A new favorite fills itself in when the user leaves the field.
+          onBlur={editing ? undefined : () => void fillFromUrl("blur")}
           {...errorProps("url")}
         />
         {errorText("url")}
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            disabled={autofill.busy}
+            onClick={() => void fillFromUrl("button")}
+            className={`h-9 shrink-0 cursor-pointer rounded-[2px] border border-ink bg-field px-3 text-sm font-semibold text-ink disabled:cursor-default disabled:opacity-60 ${focusRing}`}
+          >
+            Fill in from URL
+          </button>
+          <p role="status" className="text-sm text-ink-muted">
+            {autofill.message}
+          </p>
+        </div>
       </div>
 
       <fieldset className="flex flex-col gap-1.5">
