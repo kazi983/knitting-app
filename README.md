@@ -1,39 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Knitting App
 
-## Getting Started
+A mobile-first web app for knitters who work from both English and Japanese patterns and videos.
 
-First, run the development server:
+## Repository layout
+
+A pnpm workspaces monorepo:
+
+| Path              | What it is                                       |
+| ----------------- | ------------------------------------------------ |
+| `apps/web`        | Next.js web app (deployed to Vercel)             |
+| `apps/extension`  | Chrome extension (Phase 1, not added yet)        |
+| `packages/shared` | Code shared by the apps (Phase 1, not added yet) |
+
+## Getting started
+
+Install [pnpm](https://pnpm.io) (the version is pinned by `packageManager` in `package.json`; `corepack enable` picks it up), then:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+cp apps/web/.env.example apps/web/.env.local
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Fill in `apps/web/.env.local` from the Supabase dashboard, then start the development server:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm dev
+```
 
-## Learn More
+Open [http://localhost:3000](http://localhost:3000).
 
-To learn more about Next.js, take a look at the following resources:
+## Deploying to Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+In the Vercel project settings, set **Root Directory** to `apps/web`. Vercel detects pnpm from `pnpm-lock.yaml` and installs the whole workspace.
 
 ## Database
 
