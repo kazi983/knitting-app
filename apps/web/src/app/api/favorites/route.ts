@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { createSupabaseServerClient } from "@/lib/supabase/supabaseServer";
+import { getRequestUser } from "@/lib/supabase/supabaseRequest";
 import { FavoriteInput, FavoriteListQuery } from "@/lib/schema/favorites";
 import { FAVORITE_COLUMNS, TABLE_NAME_FAVORITES } from "@/lib/const/constants";
 import { z } from "zod";
@@ -9,7 +9,8 @@ import { z } from "zod";
 /**
  * Lists the signed-in user's favorites, newest first, filtered by the query
  * string: `q` (part of the title), `type`, `tag` and `status`.
- * @param request - The incoming request; only its query string is read.
+ * @param request - The incoming request: its query string and its auth
+ *   header or cookies.
  * @returns 200 with a JSON array of favorites, 400 for an invalid query, 401
  *   when not signed in, or a 500 error.
  */
@@ -29,14 +30,9 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  // Acts as the signed-in user, so Row Level Security limits the rows.
-  const supabase = await createSupabaseServerClient();
-
-  // getUser() asks the Auth server to validate the token; getSession() would
-  // only trust the cookie.
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // Acts as the signed-in user (cookie or bearer token), so Row Level Security
+  // limits the rows. The token is validated by the Auth server.
+  const { supabase, user } = await getRequestUser(request);
   if (!user) {
     return Response.json({ error: "Not signed in." }, { status: 401 });
   }
@@ -104,11 +100,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const supabase = await createSupabaseServerClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { supabase, user } = await getRequestUser(request);
   if (!user) {
     return Response.json({ error: "Not signed in." }, { status: 401 });
   }

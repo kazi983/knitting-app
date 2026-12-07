@@ -1,11 +1,12 @@
-import { createSupabaseServerClient } from "@/lib/supabase/supabaseServer";
+import { getRequestUser } from "@/lib/supabase/supabaseRequest";
 import { FAVORITE_COLUMNS, TABLE_NAME_FAVORITES } from "@/lib/const/constants";
 import { FavoriteId, FavoritePatch } from "@/lib/schema/favorites";
 import { z } from "zod";
 
 /**
  * Gets one of the signed-in user's favorites by the ID in the URL.
- * @param _request - The incoming request. Unused; the ID comes from the URL.
+ * @param request - The incoming request; only its auth header or cookies are
+ *   read. The ID comes from the URL.
  * @param context - The route context.
  * @param context.params - A promise of the dynamic route segments, with `id`
  *   as the favorite's ID.
@@ -13,7 +14,7 @@ import { z } from "zod";
  *   in, 404 when the user has no favorite with that ID, or a 500 error.
  */
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
   const parsed = FavoriteId.safeParse(await params);
@@ -29,11 +30,7 @@ export async function GET(
 
   const { id } = parsed.data;
 
-  const supabase = await createSupabaseServerClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { supabase, user } = await getRequestUser(request);
   if (!user) {
     return Response.json({ error: "Not signed in." }, { status: 401 });
   }
@@ -104,11 +101,7 @@ export async function PATCH(
 
   const { id } = parsedParam.data;
 
-  const supabase = await createSupabaseServerClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { supabase, user } = await getRequestUser(request);
   if (!user) {
     return Response.json({ error: "Not signed in." }, { status: 401 });
   }
@@ -138,7 +131,8 @@ export async function PATCH(
 
 /**
  * Deletes one of the signed-in user's favorites by the ID in the URL.
- * @param _request - The incoming request. Unused; the ID comes from the URL.
+ * @param request - The incoming request; only its auth header or cookies are
+ *   read. The ID comes from the URL.
  * @param context - The route context.
  * @param context.params - A promise of the dynamic route segments, with `id`
  *   as the favorite's ID.
@@ -146,7 +140,7 @@ export async function PATCH(
  *   404 when the user has no favorite with that ID, or a 500 error.
  */
 export async function DELETE(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
   const parsed = FavoriteId.safeParse(await params);
@@ -162,11 +156,7 @@ export async function DELETE(
 
   const { id } = parsed.data;
 
-  const supabase = await createSupabaseServerClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { supabase, user } = await getRequestUser(request);
   if (!user) {
     return Response.json({ error: "Not signed in." }, { status: 401 });
   }
