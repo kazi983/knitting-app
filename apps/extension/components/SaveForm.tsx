@@ -242,7 +242,9 @@ export function SaveForm({ session, onSessionExpired }: Props) {
       </p>
       <button
         type="button"
-        onClick={() => void supabase.auth.signOut()}
+        // "local": this browser only. The default "global" would also end the
+        // user's sessions in the web app and in other browsers.
+        onClick={() => void supabase.auth.signOut({ scope: "local" })}
         className={`${linkButtonClass} self-start`}
       >
         Sign out ({session.user.email})
