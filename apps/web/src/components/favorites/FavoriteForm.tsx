@@ -15,7 +15,8 @@ import {
   FAVORITE_TYPES,
   FavoriteInput,
   FavoritePatch,
-} from "@/lib/schema/favorites";
+  parseTags,
+} from "@knitting/shared/favorites";
 import {
   focusRing,
   monoLabel,
@@ -32,20 +33,6 @@ type FieldErrors = Partial<Record<keyof FavoriteInput, string[]>>;
 
 const inputClass = `w-full rounded-[2px] border border-ink bg-field px-3 text-[0.9375rem] text-ink placeholder:text-ink-muted user-invalid:border-2 user-invalid:border-accent aria-[invalid=true]:border-2 aria-[invalid=true]:border-accent ${focusRing}`;
 const segmentClass = `flex h-11 cursor-pointer items-center justify-center bg-field font-mono text-[0.8125rem] font-semibold tracking-wider text-ink uppercase has-checked:bg-ink has-checked:text-white has-focus-visible:outline-3 has-focus-visible:-outline-offset-4 has-focus-visible:outline-accent`;
-
-/**
- * Splits "Lace, socks, lace" into ["lace", "socks"]: trimmed, lowercased and
- * without duplicates, as the API stores them.
- * @param text - Comma-separated tags.
- * @returns The tags.
- */
-function parseTags(text: string) {
-  const tags = text
-    .split(",")
-    .map((tag) => tag.trim().toLowerCase())
-    .filter(Boolean);
-  return [...new Set(tags)];
-}
 
 /**
  * Create and edit form for a favorite. Create sends `POST /api/favorites`;

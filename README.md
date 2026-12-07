@@ -6,11 +6,11 @@ A mobile-first web app for knitters who work from both English and Japanese patt
 
 A pnpm workspaces monorepo:
 
-| Path              | What it is                                       |
-| ----------------- | ------------------------------------------------ |
-| `apps/web`        | Next.js web app (deployed to Vercel)             |
-| `apps/extension`  | Chrome extension (Phase 1, not added yet)        |
-| `packages/shared` | Code shared by the apps (Phase 1, not added yet) |
+| Path              | What it is                                  |
+| ----------------- | ------------------------------------------- |
+| `apps/web`        | Next.js web app (deployed to Vercel)        |
+| `apps/extension`  | Chrome extension (Phase 1, not added yet)   |
+| `packages/shared` | Code shared by the apps (favorites schemas) |
 
 ## Getting started
 

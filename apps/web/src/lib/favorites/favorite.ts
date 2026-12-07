@@ -1,7 +1,11 @@
-import type { FAVORITE_STATUSES, FAVORITE_TYPES } from "@/lib/schema/favorites";
+import type { FavoriteStatus, FavoriteType } from "@knitting/shared/favorites";
 
-export type FavoriteType = (typeof FAVORITE_TYPES)[number];
-export type FavoriteStatus = (typeof FAVORITE_STATUSES)[number];
+export {
+  type FavoriteStatus,
+  type FavoriteType,
+  STATUS_LABELS,
+  TYPE_LABELS,
+} from "@knitting/shared/favorites";
 
 /** A favorite as the API returns it (the columns in `FAVORITE_COLUMNS`). */
 export type Favorite = {
@@ -15,20 +19,6 @@ export type Favorite = {
   notes: string | null;
   created_at: string;
   updated_at: string;
-};
-
-/** Labels shown in the UI; the database stores neutral codes. */
-export const TYPE_LABELS: Record<FavoriteType, string> = {
-  video: "Video",
-  pattern: "Pattern",
-  article: "Article",
-  other: "Other",
-};
-
-/** Labels for `status`; `null` (just saved) has no label. */
-export const STATUS_LABELS: Record<FavoriteStatus, string> = {
-  trying: "On the needles",
-  done: "Done",
 };
 
 const YOUTUBE_ID = /^[\w-]{11}$/;
