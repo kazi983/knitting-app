@@ -158,8 +158,7 @@ export function LoginForm() {
               Sign in with your email
             </h2>
             <p className="text-sm leading-normal text-ink-soft">
-              No password needed. We&apos;ll email you a 6-digit code. New here?
-              The same code creates your account.
+              Sign in to save favorites.
             </p>
           </div>
           <div className="flex flex-col gap-1.5">

@@ -10,7 +10,7 @@ export default function LoginPage() {
   return (
     <div className="flex flex-1 flex-col">
       <header className="border-b-2 border-ink bg-ink-grid text-white">
-        <div className="mx-auto flex w-full max-w-md flex-col gap-4 px-6 pt-16 pb-7">
+        <div className="mx-auto flex w-full max-w-md flex-col gap-4 px-6 pt-11 pb-6">
           <svg
             width="64"
             height="40"

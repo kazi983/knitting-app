@@ -13,6 +13,9 @@
   --color-paper: #f5f1e8;
   --color-field: #fffdf7;
   --color-accent: #c0392b;
+
+  /* Height of the bottom navigation bar (h-nav, bottom-nav, scroll-pb-nav). */
+  --spacing-nav: 4.75rem;
 }
 
 /* Faint knitting-chart grid on paper. */
