@@ -93,7 +93,7 @@ Sign-in uses a 6-digit email code (Supabase Auth email OTP). These settings live
 
 - **Email OTP Length** (Authentication → Sign In / Providers → Email): `6`. The login form accepts exactly 6 digits, and a longer code pasted into it is cut off without warning.
 - **Email OTP Expiration**: 1 hour (`3600` seconds), as the email and the login page say.
-- **SMTP** (Authentication → Emails → SMTP Settings): Gmail (`smtp.gmail.com`, an App Password) until Phase 1 moves to Resend. Supabase's built-in sender only sends to members of the Supabase team.
+- **SMTP** (Authentication → Emails → SMTP Settings): Gmail (`smtp.gmail.com`, an App Password) until Phase 2 moves to Resend. Supabase's built-in sender only sends to members of the Supabase team.
 - **Email templates** (Authentication → Emails → Templates): set both **Magic Link** (existing users) and **Confirm signup** (first sign-in) to the template below. Do not include `{{ .ConfirmationURL }}`: opening the link, or a mail scanner opening it, uses up the code.
 
 Subject:
