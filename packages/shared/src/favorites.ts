@@ -1,3 +1,6 @@
+// Favorites data shared by the web app (API validation, forms) and the
+// Chrome extension (save form). One schema, so both reject the same input.
+
 import { z } from "zod";
 
 const HttpUrl = z.url({ protocol: /^https?$/ });
@@ -51,3 +54,34 @@ export const FavoriteId = z.object({
 });
 
 export type FavoriteId = z.infer<typeof FavoriteId>;
+
+export type FavoriteType = (typeof FAVORITE_TYPES)[number];
+export type FavoriteStatus = (typeof FAVORITE_STATUSES)[number];
+
+/** Labels shown in the UI; the database stores neutral codes. */
+export const TYPE_LABELS: Record<FavoriteType, string> = {
+  video: "Video",
+  pattern: "Pattern",
+  article: "Article",
+  other: "Other",
+};
+
+/** Labels for `status`; `null` (just saved) has no label. */
+export const STATUS_LABELS: Record<FavoriteStatus, string> = {
+  trying: "On the needles",
+  done: "Done",
+};
+
+/**
+ * Splits "Lace, socks, lace" into ["lace", "socks"]: trimmed, lowercased and
+ * without duplicates, as the API stores them.
+ * @param text - Comma-separated tags.
+ * @returns The tags.
+ */
+export function parseTags(text: string): string[] {
+  const tags = text
+    .split(",")
+    .map((tag) => tag.trim().toLowerCase())
+    .filter(Boolean);
+  return [...new Set(tags)];
+}

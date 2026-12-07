@@ -12,7 +12,7 @@ import {
   getVideo,
   readApiError,
 } from "@/lib/favorites/favorite";
-import { FAVORITE_STATUSES, FAVORITE_TYPES } from "@/lib/schema/favorites";
+import { FAVORITE_STATUSES, FAVORITE_TYPES } from "@knitting/shared/favorites";
 import { DeleteButton } from "./DeleteButton";
 import { VideoFacade } from "./VideoPlayer";
 import { focusRing } from "./classNames";

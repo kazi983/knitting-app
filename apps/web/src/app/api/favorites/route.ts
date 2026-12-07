@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 import { getRequestUser } from "@/lib/supabase/supabaseRequest";
-import { FavoriteInput, FavoriteListQuery } from "@/lib/schema/favorites";
+import { FavoriteInput, FavoriteListQuery } from "@knitting/shared/favorites";
 import { FAVORITE_COLUMNS, TABLE_NAME_FAVORITES } from "@/lib/const/constants";
 import { z } from "zod";
 

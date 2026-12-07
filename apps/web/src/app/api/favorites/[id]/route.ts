@@ -1,6 +1,6 @@
 import { getRequestUser } from "@/lib/supabase/supabaseRequest";
 import { FAVORITE_COLUMNS, TABLE_NAME_FAVORITES } from "@/lib/const/constants";
-import { FavoriteId, FavoritePatch } from "@/lib/schema/favorites";
+import { FavoriteId, FavoritePatch } from "@knitting/shared/favorites";
 import { z } from "zod";
 
 /**
