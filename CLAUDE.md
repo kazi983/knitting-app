@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-The repository is a pnpm workspaces monorepo: the Next.js web app lives in `apps/web`; `apps/extension` and `packages/shared` arrive with Phase 1 (see `docs/roadmap/implementation-guide.md`). The source of truth for scope and decisions is the Claude Doc **"Knitting App — Functional Requirements"** (draft v0.1): https://claude.ai/artifact/XjkwgCHYBYhie6mL4Wk8qL. Read it with the Claude Docs connector before planning features; feature IDs below (F1–F6, F1-2, etc.) refer to it. A repository copy lives at `docs/requirements/functional-requirements.md`.
+The repository is a pnpm workspaces monorepo: the Next.js web app lives in `apps/web` and the Chrome extension (WXT) in `apps/extension`; `packages/shared` arrives later in Phase 1 (see `docs/roadmap/implementation-guide.md`). The source of truth for scope and decisions is the Claude Doc **"Knitting App — Functional Requirements"** (draft v0.1): https://claude.ai/artifact/XjkwgCHYBYhie6mL4Wk8qL. Read it with the Claude Docs connector before planning features; feature IDs below (F1–F6, F1-2, etc.) refer to it. A repository copy lives at `docs/requirements/functional-requirements.md`.
 
 ## Commands
 
@@ -13,6 +13,7 @@ Use pnpm (version pinned by `packageManager` in the root `package.json`), never 
 - `pnpm install`: install every workspace
 - `pnpm dev`: start the web app's development server
 - `pnpm build`: production build of the web app
+- `pnpm dev:extension` / `pnpm build:extension`: the Chrome extension (WXT); output in `apps/extension/.output/`. A production build needs `WXT_API_ORIGIN` (see `apps/extension/.env.example`)
 - `pnpm lint`: ESLint in every workspace
 - `pnpm format` / `pnpm format:check`: Prettier (write / check) for the whole repository
 
