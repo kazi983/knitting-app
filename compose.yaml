@@ -23,7 +23,7 @@ services:
     depends_on:
       - web
     environment:
-      DOMAIN: ${DOMAIN:?set in .env}
+      SITE_HOST: ${SITE_HOST:?set in .env}
     ports:
       - "80:80"
       - "443:443"

@@ -1,5 +1,5 @@
-# Caddy obtains a Let's Encrypt certificate for $DOMAIN automatically.
-{$DOMAIN} {
+# Caddy obtains a Let's Encrypt certificate for $SITE_HOST automatically.
+{$SITE_HOST} {
 	encode zstd gzip
 	reverse_proxy web:3000
 }

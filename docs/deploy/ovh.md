@@ -3,7 +3,7 @@
 The web app (`apps/web`) runs on an OVH VPS as two Docker Compose services:
 
 - `web`: the Next.js standalone server built by `Dockerfile` (port 3000, not published on the host).
-- `caddy`: the reverse proxy on ports 80/443. It gets and renews a Let's Encrypt certificate for `DOMAIN` by itself.
+- `caddy`: the reverse proxy on ports 80/443. It gets and renews a Let's Encrypt certificate for `SITE_HOST` by itself.
 
 Supabase stays the hosted service; nothing about the database changes.
 
@@ -13,9 +13,9 @@ Supabase stays the hosted service; nothing about the database changes.
 - Install Docker Engine and the Compose plugin: https://docs.docker.com/engine/install/
 - Open TCP 22, 80, 443 and UDP 443 (in `ufw` if you use it, and in the OVH Network Firewall if it is on).
 
-## 2. Point the domain at the VPS
+## 2. Point the subdomain at the VPS
 
-Create a DNS `A` record (and `AAAA` for IPv6) for the domain, for example `knit.example.com`, pointing at the VPS's IP address. Wait until it resolves before the first start, or Caddy cannot get a certificate.
+Create a DNS `A` record (and `AAAA` for IPv6) for the subdomain, for example `knit.example.com`, pointing at the VPS's IP address. Wait until it resolves before the first start, or Caddy cannot get a certificate.
 
 ## 3. Configure and start
 
@@ -26,14 +26,14 @@ cp deploy/.env.example .env   # then fill in the four values
 docker compose up -d --build
 ```
 
-`.env` holds the Supabase URL, publishable key and secret key (the same values as `apps/web/.env.local`) and `DOMAIN`. `NEXT_PUBLIC_*` values are built into the browser code, so changing them needs a rebuild (`--build`), not only a restart.
+`.env` holds the Supabase URL, publishable key and secret key (the same values as `apps/web/.env.local`) and `SITE_HOST`. `NEXT_PUBLIC_*` values are built into the browser code, so changing them needs a rebuild (`--build`), not only a restart.
 
 Check it with `docker compose ps` and `docker compose logs -f`.
 
 ## 4. Supabase and extension settings
 
-- Supabase dashboard → Authentication → URL Configuration: set **Site URL** to `https://<DOMAIN>` and add it to **Redirect URLs**.
-- Chrome extension: set `WXT_API_ORIGIN=https://<DOMAIN>` in `apps/extension/.env.production` and rebuild it.
+- Supabase dashboard → Authentication → URL Configuration: set **Site URL** to `https://<SITE_HOST>` and add it to **Redirect URLs**.
+- Chrome extension: set `WXT_API_ORIGIN=https://<SITE_HOST>` in `apps/extension/.env.production` and rebuild it.
 
 ## Updating
 
