@@ -63,7 +63,7 @@ In Chrome, open `chrome://extensions`, turn on **Developer mode**, click **Load 
 
 ## Deploying
 
-The web app runs on an OVH VPS with Docker Compose: the Next.js server (`Dockerfile`) behind Caddy, which handles HTTPS (`compose.yaml`, `deploy/Caddyfile`). Steps are in [`docs/deploy/ovh.md`](docs/deploy/ovh.md).
+The web app runs on an OVH VPS with Docker Compose: the Next.js server (`Dockerfile`, `compose.yaml`) behind a Caddy shared by the apps on the VPS, which handles HTTPS. Steps are in [`docs/deploy/ovh.md`](docs/deploy/ovh.md).
 
 ## Database
 
