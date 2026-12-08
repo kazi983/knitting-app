@@ -2,6 +2,21 @@
 
 A mobile-first web app for knitters who work from both English and Japanese patterns and videos.
 
+<p>
+  <img src="docs/images/favorites.png" alt="Favorites list with type and status filters" width="200">
+  <img src="docs/images/needles.png" alt="Needle size chart with a selected size" width="200">
+  <img src="docs/images/terms.png" alt="Knitting terms search for k2tog" width="200">
+  <img src="docs/images/counter.png" alt="Row and stitch counter" width="200">
+</p>
+
+- **Favorites**: save videos, patterns and articles, then search and filter them (sign-in required)
+- **Needle sizes**: compare mm, US, UK and Japanese sizes, with "same size" and "closest size"
+- **Yarn weights**: Craft Yarn Council categories 0–7 with UK and Japanese names
+- **Knitting terms**: an English–Japanese dictionary with abbreviations such as k2tog
+- **Counter**: count rows and stitches; saved on the device
+
+The charts, the dictionary and the counter work offline. See the [app tour](docs/overview/app-tour.md) for each screen.
+
 ## Repository layout
 
 A pnpm workspaces monorepo:
