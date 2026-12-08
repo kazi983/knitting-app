@@ -1,0 +1,12 @@
+.git
+.husky
+**/node_modules
+**/.next
+**/.output
+**/.wxt
+**/.env*
+apps/extension
+docs
+deploy
+compose.yaml
+Dockerfile

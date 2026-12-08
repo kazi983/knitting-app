@@ -8,7 +8,7 @@ A pnpm workspaces monorepo:
 
 | Path              | What it is                                  |
 | ----------------- | ------------------------------------------- |
-| `apps/web`        | Next.js web app (deployed to Vercel)        |
+| `apps/web`        | Next.js web app (self-hosted on an OVH VPS) |
 | `apps/extension`  | Chrome extension (Phase 1, not added yet)   |
 | `packages/shared` | Code shared by the apps (favorites schemas) |
 
@@ -46,9 +46,9 @@ pnpm build:extension
 
 In Chrome, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and choose `apps/extension/.output/chrome-mv3`. `pnpm dev:extension` instead opens a browser with a development build that may also call `http://localhost:3000`.
 
-## Deploying to Vercel
+## Deploying
 
-In the Vercel project settings, set **Root Directory** to `apps/web`. Vercel detects pnpm from `pnpm-lock.yaml` and installs the whole workspace.
+The web app runs on an OVH VPS with Docker Compose: the Next.js server (`Dockerfile`) behind Caddy, which handles HTTPS (`compose.yaml`, `deploy/Caddyfile`). Steps are in [`docs/deploy/ovh.md`](docs/deploy/ovh.md).
 
 ## Database
 
